@@ -1,0 +1,12 @@
+# YOLOv8 inference parametreleri (KTR §3.2.2 + Faz 6.1).
+#
+# Mevcut model: yolov8_duba.pt (2 sinif: 0=engel_dubasi sari, 1=koridor turuncu).
+# Sahaya cikinca gercek deniz datasiyla yeniden egitilirse model_path guncellenmeli.
+
+gorev1_otonom_node:
+  ros__parameters:
+    yolo_model_path: 'yolov8_duba.pt'
+    yolo_default_conf: 0.65     # YoloInference init varsayilani (BuoyMap gating)
+    yolo_runtime_conf: 0.65     # camera_callback predict() cagrisi
+    yolo_iou: 0.4               # NMS IoU (default 0.7 - sikilastirildi: ayni dubaya cift bbox engel)
+    yolo_verbose: false         # ultralytics ic log'lari

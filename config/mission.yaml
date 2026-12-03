@@ -1,0 +1,98 @@
+# Gorev/navigasyon parametreleri (KTR §3.2.4 + Faz 6.1 + Faz 7 KTR uyum).
+#
+# Yarisma kosulunda waypoint dosyasi USB'den verilir (Sartname §5.5.3).
+# Hedef renk USB veya YKI'den (mevcut: -p hedef_renk veya /iha/hedef_renk).
+# Bu YAML diger NAVIGATE sabitleri icin.
+
+gorev1_otonom_node:
+  ros__parameters:
+    # Hiz
+    base_speed: 650.0           # motor birimi (sim ±1200, gercek PWM)
+    arrive_wait_sec: 2.0        # waypoint'e varinca bekleme
+
+    # Waypoint
+    waypoint_tolerance_m: 5.0   # bu mesafede waypoint'e varilmis sayilir
+
+    # Koridor (P1 + P2 ortak)
+    corridor_half_width_m: 12.0
+    heading_dead_zone_deg: 2.0  # ±2° altinda PID hareketsiz (yalpa onleme)
+
+    # Yerinde donus (ROTATE state) — Faz 7: KTR §5.1 uyumu
+    rotate_threshold_deg: 70.0       # 50->70: 50-70 arasi adaptif hiz, state degismez
+    rotate_done_threshold_deg: 15.0  # bu aciya inince NAVIGATE'e don
+    rotate_speed: 350.0              # motor birimi (zit yonde)
+
+    # === FAZ 7 — KTR §5.2 predictive engel kacinma parametreleri ===
+    # Bu degerler gorev1_otonom.py declare_parameter default'lari ile ayni;
+    # YAML eksikse davranis degismez (Faz 6.1 prensibi).
+    corridor_half_width_p2_m: 8.5    # P2 koridor yari-genisligi (P2 gecisinde uygulanir)
+    ttc_critical_s: 3.0              # TTC bu esigin altinda hiz azalir (KTR §5.2)
+    ttc_speed_min: 0.25              # TTC hiz carpani alt siniri
+    vision_steer_scale_clear: 1.2    # bos koridorda vizyon merkezleme olcegi
+    vision_steer_scale_obstacle: 0.8 # engel varken vizyon olcegi (APF baskin olsun)
+    apf_turn_scale: 700.0            # APF turn_offset -> turn_power olcegi (500->700)
+
+    # === F1 ACIL-FREN ZARFI bayraklari (P2_ZARF_PLANI.md, 2026-07-11) ===
+    # false -> ilgili mekanizma devre disi = F0 davranisi birebir.
+    p2_f1_fren: true      # canli hard-stop (d<2.8 + on-koni) + engel yakininda min_speed->0
+    p2_f1_abeam: true     # yan-gecis halkasi: |fwd_e|<2 + d<3.0 -> rampali <=±150 turn + hiz×0.5
+    p2_f1_istisna: true   # kontrol-tick + kamera-frame exception korumasi (10 ardisik -> guvenli bitis)
+
+    # === F2 PIVOT/REVERSE GUVENLIK KAFESI bayraklari (P2_ZARF_PLANI.md) ===
+    # Kanit: ruzgar runinda (20260711_175335) 4 yakin gecisin 4'u de pivot icindeydi.
+    p2_f2_kafes: true        # pivot bekci: Euclid<2.0 kesme + 8s timeout + duvar<1.5 iptal + gate tazeleme
+    p2_f2_hayalet: true      # on-FOV'da 3s gorulmeyen pivot dubasi -> hayalet iptal
+    p2_f2_reverse_koni: true # REVERSE geri fazinda arka-koni harita kontrolu (<2.2m kes / <3.5m yari hiz)
+
+    # === F3 v4.1 UCLUSU (kanitli bozucu-dayanim; ruzgar kaniti cog_duz 7.7-8.4°) ===
+    p2_f3_slew: false         # L/R ±150 PWM/tick cikis rate-limit (acil kesisler muaf)
+    p2_f3_yawdamp: false      # yaw-damp 80->40 + EMA(0.4) filtre (dalga jitter amplifikasyonu biter)
+    p2_f3_crab: false         # cross-track sizintili crab integrali (ki=0.012, leak 0.997, ±25°) -> target_angle
+
+    # === F4 SUREKLILIK (iki-planlayici setpoint sicramasi 57-63° -> <=12°) ===
+    p2_f4_debounce: false     # tehdit 3-tick giris/cikis debounce + olgunluk suzgeci (count>=3 veya 1s taze)
+    p2_f4_blend: false        # mod VEYA tehdit-id degisiminde 8°/tick setpoint blend (yalniz gecis penceresi)
+    p2_f4_pid: false          # PID kademe gain-blend (3-tick) + dead-zone'da integral koruma
+
+    # === F5 GATE/DUVAR GEOMETRISI (esit-mesafe garantisi + kilitlenme cozumu) ===
+    p2_f5_gate: false         # gate duvara<2.0 infeasible + TUM-sari serit dogrulamasi + per-tehdit taraf + ortak-taraf cozucu
+    p2_f5_station_esk: false  # station timeout eskalasyonu: marj 3.5->2.8->2.2 DARALT (45s sonra geri)
+    p2_f5_gn_fren: false      # GN kor-bandinda override'siz fren (hiz×0.5 + rampali <=±120 merkezleme)
+    p2_f5_tier1: false        # Tier1 kacisi dar duvara dogruysa genlik ×0.5
+
+    # ============================================================
+    # FAZ 7 KTR uyum parametreleri (2026-06-27)
+    # ============================================================
+
+    # Sanal Gecis Kapilari (KTR §5.2 — GateTracker aktif hedefleme)
+    # Bu degerler mission/gate_tracker.py icinde sinif sabiti olarak da var;
+    # YAML override (TODO Faz 8): GateTracker init'e gecirilebilir.
+    # Mevcut: kod-icin-default, sahada degisirse YAML'a tasi.
+    # - PAIR_FORWARD_TOLERANCE_M: 8.0
+    # - PASS_TRIGGER_DIST_M: 4.0
+    # - ACTIVE_FORWARD_MAX_M: 25.0
+    # - ACTIVE_LATERAL_HALF_RAD: 1.20  (~69°)
+
+    # Parkur FSM (KTR §4.5 P1→P2→P3 otomatik gecis)
+    # Waypoint dosyasinda 'parkur' alani aciksa o sayilir; yoksa
+    # mission/parkur_fsm.py otomatik etiketler (GN1-4=P1, GN5-6=P2, GN7+=P3).
+    # P1→P2 gecisi icin: P1 son WP kabul yariciapi + turuncu sayisi artisi (>=2)
+    # P2→P3 gecisi icin: tum P2 WP'leri ulasildi + gate_count>=1 + hedef renk yuklu
+
+    # Saglik Kontrol (KTR §4.1 4-maddeli sistem dogrulamasi)
+    # safety/saglik_kontrol.py sabit timeout: GPS/IMU/YOLO/MAVROS = 30s
+    # Sim'de MAVROS atlanir (sim_mode=True).
+
+    # Dairesel Tarama (KTR §5.1 koridor uzun sureli kayipta)
+    # mission/dairesel_tarama.py sabit:
+    # - LOST_TRIGGER_S: 8.0  (3s kayip→ROTATE, 8s kayip→DAIRESEL_TARAMA)
+    # - SCAN_TIMEOUT_S: 30.0 (bu kadar surede koridor bulamazsa FINISH)
+    # - SCAN_SPEED: 280.0 (yerinde dusuk hiz donus)
+
+    # Gosterge Lamba (KTR §3.2.5 kirmizi/sari/yesil)
+    # comms/gosterge_lamba.py /ida/lamba_durum topic yayinlar.
+    # Donanim modunda Jetson GPIO mapping yapilacak (TODO).
+
+    # Kamikaze hedef renk (yedek varsayilan — /iha/hedef_renk veya -p ile override)
+    # 'yellow' | 'orange' | 'none'
+    # hedef_renk: 'none'  -> Ana node'da declare_parameter('hedef_renk', 'none') var

@@ -1,0 +1,27 @@
+# navsat_transform_node parametreleri (KTR §3.2.1 + Faz 5.1).
+#
+# NavSatFix (GPS) + IMU (yaw) -> /odometry/gps (UTM koordinatlarinda
+# nav_msgs/Odometry). Bu ciktiyi ekf_node tuketir.
+#
+# Datum ayari: ilk GPS fix'i sifir noktasi yapar (use_manual_datum=false).
+# Veya manuel datum: ./gn_waypoints.json'daki GN1 vs. (Sydney Regatta:
+# lat=-33.724223, lon=150.679736 yakini — parkur_olcekle.py'deki origin).
+
+navsat_transform_node:
+  ros__parameters:
+    frequency: 30.0
+    delay: 3.0                         # s, calistirma sonrasi GPS fix'i bekle
+    magnetic_declination_radians: 0.0  # Sydney icin ~12.5° (0.218 rad). Sim'de 0.
+    yaw_offset: 0.0                    # IMU yaw 0=Dogu (ENU). Pusula degilse 0.
+    zero_altitude: true                # USV: z hep 0
+    broadcast_utm_transform: false
+    broadcast_utm_transform_as_parent_frame: false
+    publish_filtered_gps: false
+    use_odometry_yaw: false            # IMU'dan yaw al, /odometry/filtered'tan degil
+    wait_for_datum: false              # Ilk GPS fix'i datum yap
+
+    # Topic'ler
+    # imu0 navsat icin ayri ad: 'imu' (ekf'tekiyle ayni topic'i dinler)
+    imu_topic: /wamv/sensors/imu/imu/data
+    gps_topic: /world/sydney_regatta/model/wamv/link/wamv/gps_wamv_link/sensor/navsat/navsat
+    # Cikis: /odometry/gps (default), ekf_params.yaml odom0 ile esler

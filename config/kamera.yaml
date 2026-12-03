@@ -1,0 +1,24 @@
+# Kamera parametreleri (KTR §3.2.2 + Faz 6.1).
+#
+# my_wamv.urdf.xacro rgbd_camera plugin'den dogrulandi:
+#   horizontal_fov = 1.91986 rad (~110°)
+#   pitch = +15° (yukari bakar)
+#   kamera base_link x = +0.75 m, GPS x = -0.85 m
+#     -> forward offset = 1.60 m
+#   1280 x 720 @ 15 Hz
+#
+# Donanim degisirse (ZED 2i HFOV ~106°, vs. Pi HQ ~80°) burayi guncelle.
+
+gorev1_otonom_node:
+  ros__parameters:
+    # Pinhole projeksiyon (BuoyMap haritalandirma — perception/derinlik_filtre + common/frames)
+    cam_hfov_rad: 1.91986        # 110° — Gazebo URDF dogrulandi
+    cam_width: 1280
+    cam_height: 720
+    cam_pitch_deg: 15.0          # +15° yukari (URDF rpy)
+    cam_forward_m: 1.60          # GPS antenden kamera odagina m
+    # NOT: fx, fy = (width/2) / tan(hfov/2) ile turetilir, YAML'da yok
+
+    # Mini-harita / kamikaze koridor aci hesabi icin eski kalibrasyon korunur
+    cam_mini_hfov_rad: 1.3962    # 80° — historical, mini-harita ic kullanim
+    duba_real_diameter_m: 0.5    # IDA dubasi gercek capi

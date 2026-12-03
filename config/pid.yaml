@@ -1,0 +1,34 @@
+# PID kontrolcü parametreleri (KTR §3.2.3 + Faz 6.1).
+#
+# Heading (yaw) PID — 3 kademeli adaptif kazanc:
+#   |err| < small_threshold : small kazanclari (yumusak, ince ayar)
+#   |err| < medium_threshold: medium kazanclari (orta seviye dusulme)
+#   |err| >= medium_thr.    : large kazanclari (sert agresif)
+#
+# Sahada tune edilecek noktalar:
+#   * dalga steepness > 0.3 ise kp dusurulebilir (yalpa onleme)
+#   * kucuk_kademe dead_zone genelde 0 (heading_dead_zone yedek)
+
+gorev1_otonom_node:
+  ros__parameters:
+    # Genel PIDController init (degisken adaptif, bu sadece baslangic)
+    angle_pid_limit: 400.0  # integral wind-up sinir
+
+    # Esikler (derece)
+    angle_pid_small_threshold_deg: 10.0    # bu altinda small kazanclari
+    angle_pid_medium_threshold_deg: 35.0   # bu altinda medium kazanclari
+
+    # Small kazanclar (|err| < 10°)
+    angle_pid_small_kp: 200.0
+    angle_pid_small_ki: 0.3
+    angle_pid_small_kd: 100.0
+
+    # Medium kazanclar (10° <= |err| < 35°)
+    angle_pid_medium_kp: 350.0
+    angle_pid_medium_ki: 1.0
+    angle_pid_medium_kd: 70.0
+
+    # Large kazanclar (|err| >= 35°)
+    angle_pid_large_kp: 500.0
+    angle_pid_large_ki: 1.5
+    angle_pid_large_kd: 50.0

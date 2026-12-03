@@ -1,0 +1,29 @@
+# Motor itki -> PWM eslemesi (KTR §3.2.5 + Faz 6.1).
+#
+# sim_mode=True: Float64 thrust komutu /wamv/thrusters/*/thrust'a yayilir
+# sim_mode=False: PWM (us) /mavros/rc/override'a (OverrideRCIn) yayilir
+#
+# Sahaya cikinca tune:
+#   * ESC kalibrasyonuna gore PWM_MIN/MAX
+#   * Skid steering ch1/ch3 ArduRover SERVO_FUNCTION ayarina gore
+
+gorev1_otonom_node:
+  ros__parameters:
+    # Itki sinirlamasi (her iki kipte de ust sinir)
+    thrust_max: 1200.0
+
+    # PWM eslemesi (BLDC ESC tipik)
+    pwm_neutral_us: 1500
+    pwm_span_us: 500            # neutral ± span (1000-2000 toplam)
+    pwm_min_us: 1000
+    pwm_max_us: 2000
+
+    # MAVROS RC kanal indeksleri (0-tabanli, ArduRover varsayilan)
+    rc_channel_left: 0          # ch1
+    rc_channel_right: 2         # ch3
+    rc_channels_total: 18
+
+    # Topic adlari (sim vs mavros)
+    sim_left_topic: /wamv/thrusters/left/thrust
+    sim_right_topic: /wamv/thrusters/right/thrust
+    mavros_rc_topic: /mavros/rc/override
