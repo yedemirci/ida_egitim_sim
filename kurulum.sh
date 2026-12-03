@@ -59,13 +59,23 @@ else
 fi
 
 # ---------- 3. Python paketleri ----------
-yesil "3/4 Python paketleri (YOLO ilk kurulumda büyük indirme yapar)"
-if ! python3 -c "import ultralytics" 2>/dev/null; then
-    pip3 install --user --break-system-packages ultralytics
-else
-    echo "ultralytics zaten kurulu — atlandı"
-fi
-python3 -c "import cv2, numpy" || pip3 install --user --break-system-packages opencv-python numpy
+yesil "3/4 Python paketleri (YOLO ilk kurulumda ~3 GB indirir)"
+# SÜRÜMLER SABİT: takımın çalışan makinesindeki set. numpy<2 ŞART — Ubuntu
+# 24.04'teki ROS cv_bridge numpy 1.x'e göre derlenmiş; numpy 2 ile kamera
+# görüntüsü dönüştürülemez (kurulum "tamam" der ama algoritma çalışmaz).
+pip3 install --user --break-system-packages \
+    "numpy<2" "ultralytics==8.4.47" "torch==2.11.0" "torchvision==0.26.0"
+# Doğrulama: ROS cv_bridge + numpy + YOLO birlikte açılabiliyor mu
+set +e
+source /opt/ros/jazzy/setup.bash
+set -e
+python3 -c "
+import numpy as np
+from cv_bridge import CvBridge
+CvBridge().cv2_to_imgmsg(np.zeros((2, 2, 3), dtype=np.uint8), 'bgr8')
+import ultralytics
+print('Python kontrol OK: numpy', np.__version__, '| ultralytics', ultralytics.__version__)
+" || hata "Python paket kontrolü başarısız — çıktıyı takım lideriyle paylaş"
 
 # ---------- 4. VRX (resmi, sabit sürüm) + İDA yaması ----------
 yesil "4/4 VRX indiriliyor ve derleniyor (~5-10 dk)"

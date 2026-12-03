@@ -22,11 +22,18 @@ algoritmanın nasıl karar verdiğini görmek, el alışkanlığı kazanmak.
 ## 2. Kurulum (bir kez, ~15-30 dk)
 
 ```bash
+sudo apt update && sudo apt install -y git     # yeni Ubuntu'da git kurulu gelmez
 cd ~
 git clone https://github.com/yedemirci/ida_egitim_sim.git
 cd ida_egitim_sim
 ./kurulum.sh
 ```
+
+> **Daha önce ROS 2 / Gazebo kurduysan da `./kurulum.sh`'ı ÇALIŞTIR.** Kurulu
+> olanları atlar, sadece eksikleri ve takımın simülatörünü (VRX) kurar. Sadece
+> `baslat.sh` yetmez; VRX derlenmeden `Önce kurulum: ./kurulum.sh` hatası verir.
+> Gazebo'nun doğru sürümü **Harmonic**'tir ve ROS ile otomatik gelir; ayrıca
+> Gazebo Garden kurmana gerek yok.
 
 `kurulum.sh` şunları yapar: ROS 2 Jazzy yoksa kurar (Gazebo Harmonic de onunla
 gelir), gerekli paketleri ve YOLO'yu kurar, resmi VRX simülatörünü takımın
