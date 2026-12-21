@@ -162,3 +162,14 @@ python3 scripts/p2_sdf_varyant.py --rastgele 123      # 123 = istediğin sayı
 
 **Kural:** algoritmada bir şey değiştirdiysen kendi kopyanda kalsın; takımın
 ana koduna ancak takım lideriyle konuşarak girer.
+
+---
+
+## 9. Görev teslimi (her üyenin kendi branch'i)
+
+Her üyenin adına bir branch var: `uye/<adin>` (örn. `uye/ahmet-yilmaz`).
+Görevlerini **sadece kendi branch'ine** yüklersin, `gorevler/<adin>/RAPOR.md`
+dosyasına yazarak. Sonra GitHub'da Pull Request açıp inceleme istersin.
+`main`'e asla push yapılmaz.
+
+Adım adım anlatım: **[KATKI_REHBERI.md](KATKI_REHBERI.md)**
