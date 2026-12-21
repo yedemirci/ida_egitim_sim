@@ -7,6 +7,92 @@ algoritmanın nasıl karar verdiğini görmek, el alışkanlığı kazanmak.
 
 ---
 
+## 🚩 EKİP ÜYELERİ: BURADAN BAŞLA
+
+Herkesin adına bir branch var. Görevini **sadece kendi branch'ine** yüklersin.
+
+| Üye | Branch adı |
+|---|---|
+| Pelin | `uye/pelin` |
+| Eren | `uye/eren` |
+| Alper | `uye/alper` |
+| Furkan | `uye/furkan` |
+| Rabia | `uye/rabia` |
+| Fatıma Zehra | `uye/fatima-zehra` |
+
+Aşağıdaki komutlarda `uye/ADIN` yazan yere **kendi branch adını** yaz
+(örn. `uye/pelin`).
+
+### A) İlk sefer (bir kez)
+
+**Repoyu daha önce indirdiysen** (kurulumu yaptıysan):
+```bash
+cd ~/ida_egitim_sim
+git pull                      # takım liderinin son eklediklerini al
+git fetch origin              # yeni branch'leri gör
+git switch uye/ADIN           # kendi branch'ine geç
+```
+
+**Repoyu hiç indirmediysen:** önce aşağıdaki **Bölüm 2 (Kurulum)**'u yap, sonra
+yukarıdaki üç komutu çalıştır.
+
+**Kontrol et:**
+```bash
+git branch --show-current     # kendi branch adını yazmalı, örn: uye/pelin
+ls gorevler/                  # kendi adınla bir klasör görmelisin
+```
+
+> ⚠️ `push` için GitHub davetini kabul etmiş olman gerekir (e-postana gelir).
+> Kabul etmediysen 3. adımda "403 / Permission denied" hatası alırsın.
+
+### B) Her çalışmada
+
+```bash
+cd ~/ida_egitim_sim
+git branch --show-current     # 1) DOĞRU branch'te misin? (uye/ADIN olmalı)
+./baslat.sh p2                # 2) simülasyonla çalış (seçenekler: Bölüm 3)
+```
+
+Görevini `gorevler/ADIN/RAPOR.md` dosyasına yaz (şablon hazır, sadece doldur).
+Bir koşunun ölçümünü eklemek istersen:
+```bash
+cp logs/p2dbg_<tarih>.csv gorevler/ADIN/
+```
+
+### C) Göndermeye hazır olunca
+
+```bash
+git add gorevler/ADIN/                     # + değiştirdiğin başka dosya varsa onu da
+git commit -m "Görev 1: kısa açıklama"
+git push
+```
+
+İlk `push`'ta **Username:** GitHub kullanıcı adın, **Password:** GitHub token'ın
+(hesap şifren çalışmaz). Token nasıl alınır: GitHub → sağ üst profil →
+Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+Generate new token → Repository access: `ida_egitim_sim` → Permissions →
+**Contents: Read and write** → oluştur, çıkan metni kopyala, Password'e yapıştır
+(yazarken ekranda görünmez, normal).
+
+### D) İnceleme iste (Pull Request)
+
+GitHub'da repo sayfasını aç → üstte çıkan **"Compare & pull request"** butonuna
+bas (çıkmazsa: **Pull requests → New pull request**, solda `main`, sağda
+`uye/ADIN`) → açıklamadaki kontrol listesini doldur → **Create pull request**.
+
+Düzeltme istenirse aynı branch'te düzelt ve tekrar `git push` yap; PR kendiliğinden
+güncellenir.
+
+### Kurallar
+
+- ❌ `main`'e push yapma, başkasının branch'ine dokunma, PR'ı kendin birleştirme.
+- ✅ Her zaman `git branch --show-current` ile kendi branch'inde olduğunu kontrol et.
+- 🆘 Bir şey ters giderse hiçbir şeyi silme, takım liderine yaz.
+
+Daha fazla ayrıntı ve sık hatalar: **[KATKI_REHBERI.md](KATKI_REHBERI.md)**
+
+---
+
 ## 1. Gereksinimler
 
 | | |
