@@ -1,28 +1,32 @@
 # Görev Raporu — Rabia
 
-**Branch:** `uye/rabia`
+**Branch:** `uye/rabia` · **Durum:** İlk dört görev için ara teslim
 
----
+## Görev 1 — Hız ve yön
 
-## Görev 1
+Gorev_1_Python/hiz_yon.py hız ve pusula açısını yorumlar. Yön hesabında bir tam tur sekiz eşit bölgeye ayrılır.
 
-**Görev tanımı:** <!-- takım liderinin verdiği görevi buraya yaz -->
+| Hız (m/s) | Açı | Doğrulanan sonuç |
+|---|---|---|
+| 0 | 360° | Duruyor · Kuzey |
+| 2 | -90° | Orta · Batı |
+| 3,5 | 95° | Orta · Doğu |
+| 5 | 180° | Hızlı · Güney |
 
-**Ne yaptım:**
-<!-- adım adım: hangi komutları çalıştırdın, hangi modu/varyantı koştun -->
+Dört örnekte de yorumla fonksiyonu beklenen sonucu verdi.
 
-**Sonuç:**
-<!-- ölçüm varsa buraya yapıştır:
-python3 scripts/p2_metrik.py gorevler/rabia/p2dbg_<tarih>.csv
-ilerleme_m / d_minY_min / wall_clr_min / tick_d_lt_2.5 satırları yeter -->
+## Görev 2 — OpenCV
 
-**Değiştirdiğim dosyalar (varsa):**
-<!-- örn: config/mission.yaml — p2_obs_clear_m 3.6 → 4.0, çünkü ... -->
+Gorev_2_OpenCV/renk_maskeleme.py görüntüyü HSV biçimine çevirip kırmızı bölgeleri ayırır. 20 × 20 piksellik test verisinde üst yarıdaki 200 kırmızı piksel seçildi, alt yarıdaki 200 mavi piksel dışarıda kaldı.
 
-**Gözlemler / sorular:**
-<!-- tekne neden öyle davrandı sence? anlamadığın bir şey oldu mu? -->
+Gerçek şamandıra fotoğrafıyla deneme ve üç görselin eklenmesi bekliyor. Işık değişiminin maskeye etkisi henüz ölçülmedi.
 
-**Gazebo RTF değeri:** <!-- Gazebo penceresinin sağ altında yazar, örn. 0.95 -->
+## Görev 3 — ROS 2
 
----
-<!-- Yeni görev geldiğinde "## Görev 2" başlığıyla aynı şablonu aşağıya ekle -->
+Gorev_3_ROS2/src içinde sayi_iletisim paketi hazırlandı. Yayıncı ve dinleyici /sayi kanalında Int32 mesajları kullanacak şekilde yazıldı. Ubuntu 24.04 ve ROS 2 Jazzy üzerinde derleme, iletişim testi ve ekran kaydı bekliyor.
+
+## Görev 4 — YOLO
+
+Gorev_4_YOLO/yolo_tespit.py fotoğraf ve video girdileri için hazırlandı. Model YOLO26n, güven eşiği 0,35. Gerçek görüntü ve video üzerinde çalıştırma, işaretli görsel ve tespit notları bekliyor.
+
+Bu dört çalışma için Gazebo simülasyonu çalıştırılmadı. RTF ölçümü yok.
