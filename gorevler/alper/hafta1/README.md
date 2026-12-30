@@ -1,0 +1,1 @@
+Bu program kullanıcıdan m/s cinsinden hız ve derece cinsinden yön bilgisi alarak hızı km/sa ve knot birimlerine çevirir, yönün ise hangi ana yöne denk geldiğini hesaplar. Çalıştırmak için terminalde "python3 hesaplama.py" veya "python3 hiz_yon.py" komutunu kullanabilirsiniz.
